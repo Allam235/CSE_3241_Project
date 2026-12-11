@@ -11,3 +11,17 @@ INSERT INTO CLUB VALUES
 (8, 'Pittsburgh', '300 Liberty Ave, Pittsburgh, PA', '412-555-0108', '2023-01-10', 15.00),
 (9, 'Harrisburg', '450 Market St, Harrisburg, PA', '717-555-0109', '2023-05-15', 18.00),
 (10, 'Allentown', '600 Hamilton St, Allentown, PA', '610-555-0110', '2024-02-01', 12.00);
+
+INSERT INTO FACILITY_AREA VALUES
+(1, 'A01', 'Fitness Studio', 30),
+(1, 'A02', 'Main Gym', 100),
+(2, 'A01', 'Fitness Studio', 25),
+(2, 'A02', 'Swimming Pool', 40),
+(3, 'A01', 'Fitness Studio', 30),
+(4, 'A01', 'Fitness Studio', 25),
+(5, 'A01', 'Fitness Studio', 35),
+(6, 'A01', 'Fitness Studio', 30),
+(7, 'A01', 'Fitness Studio', 40),
+(8, 'A01', 'Fitness Studio', 30),
+(9, 'A01', 'Fitness Studio', 25),
+(10, 'A01', 'Fitness Studio', 30);
