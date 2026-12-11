@@ -126,3 +126,119 @@ INSERT INTO EMERGENCY_CONTACT VALUES
 (28, 'Thomas Wright', 'Father', '610-555-0328'),
 (29, 'Sandra Scott', 'Mother', '610-555-0329'),
 (30, 'Amanda Green', 'Sister', '610-555-0330');
+
+INSERT INTO CHECK_IN VALUES
+('CI001', '2026-11-10 08:00:00', 1, 1),
+('CI002', '2026-11-10 09:00:00', 2, 1),
+('CI003', '2026-11-11 10:00:00', 3, 2),
+('CI004', '2026-11-11 08:30:00', 4, 2),
+('CI005', '2026-11-12 09:00:00', 7, 3),
+('CI006', '2026-11-12 10:00:00', 10, 4),
+('CI007', '2026-11-13 08:00:00', 13, 5),
+('CI008', '2026-11-13 09:00:00', 16, 6),
+('CI009', '2026-11-14 10:00:00', 19, 7),
+('CI010', '2026-11-14 11:00:00', 22, 8),
+('CI011', '2026-11-15 08:00:00', 25, 9),
+('CI012', '2026-11-15 09:00:00', 28, 10),
+('CI013', '2026-12-05 08:00:00', 1, 1),
+('CI014', '2026-12-06 10:00:00', 3, 8);
+
+INSERT INTO STAFF VALUES
+(101, 'Robert Adams', '2020-01-01', 65000.00, 'General Manager', 1),
+(102, 'Susan Baker', '2021-01-01', 65000.00, 'General Manager', 2),
+(103, 'Kevin Carter', '2021-03-01', 68000.00, 'General Manager', 3),
+(104, 'Lisa Mitchell', '2022-01-01', 64000.00, 'General Manager', 4),
+(105, 'Brian Nelson', '2020-05-01', 62000.00, 'General Manager', 5),
+(106, 'Karen Roberts', '2021-07-01', 65000.00, 'General Manager', 6),
+(107, 'Mark Phillips', '2022-03-01', 65000.00, 'General Manager', 7),
+(108, 'Angela Campbell', '2022-12-01', 66000.00, 'General Manager', 8),
+(109, 'Steven Parker', '2023-04-01', 68000.00, 'General Manager', 9),
+(110, 'Nancy Evans', '2024-01-01', 62000.00, 'General Manager', 10),
+
+(201, 'John Edwards', '2025-01-01', 35000.00, 'Front Desk', 1),
+(202, 'Ashley Collins', '2025-02-01', 35000.00, 'Front Desk', 2),
+(203, 'Paul Stewart', '2025-03-01', 35000.00, 'Front Desk', 3),
+(204, 'Rebecca Morris', '2025-04-01', 35000.00, 'Front Desk', 4),
+(205, 'George Reed', '2025-05-01', 35000.00, 'Front Desk', 5),
+(206, 'Amy Cook', '2025-06-01', 35000.00, 'Front Desk', 6),
+(207, 'Eric Morgan', '2025-07-01', 35000.00, 'Front Desk', 7),
+(208, 'Jessica Bell', '2025-08-01', 35000.00, 'Front Desk', 8),
+(209, 'Ryan Murphy', '2025-09-01', 35000.00, 'Front Desk', 9),
+(210, 'Laura Bailey', '2025-10-01', 35000.00, 'Front Desk', 10),
+
+(301, 'Chris Rivera', '2024-01-01', 40000.00, 'Maintenance', 1),
+(302, 'Adam Cooper', '2024-02-01', 40000.00, 'Maintenance', 2),
+
+(401, 'Jason Richardson', '2023-01-01', 55000.00, 'Trainer', 1),
+(402, 'Sarah Cox', '2023-02-01', 55000.00, 'Trainer', 2),
+(403, 'Daniel Howard', '2023-03-01', 55000.00, 'Trainer', 3),
+(404, 'Rachel Ward', '2023-04-01', 55000.00, 'Trainer', 4),
+(405, 'Tyler Peterson', '2023-05-01', 55000.00, 'Trainer', 5),
+(406, 'Nicole Gray', '2023-06-01', 55000.00, 'Trainer', 6),
+(407, 'Brandon James', '2023-07-01', 55000.00, 'Trainer', 7),
+(408, 'Amanda Watson', '2023-08-01', 55000.00, 'Trainer', 8),
+(409, 'Justin Brooks', '2023-09-01', 55000.00, 'Trainer', 9),
+(410, 'Melissa Kelly', '2024-03-01', 55000.00, 'Trainer', 10),
+(411, 'Ethan Sanders', '2026-01-01', 42000.00, 'Trainer', 1),
+(412, 'Natalie Price', '2026-02-01', 42000.00, 'Trainer', 2),
+(413, 'Jacob Bennett', '2026-10-01', 42000.00, 'Trainer', 3);
+
+INSERT INTO GENERAL_MANAGER VALUES
+(101, 1),
+(102, 2),
+(103, 3),
+(104, 4),
+(105, 5),
+(106, 6),
+(107, 7),
+(108, 8),
+(109, 9),
+(110, 10);
+
+INSERT INTO FRONT_DESK VALUES
+(201),
+(202),
+(203),
+(204),
+(205),
+(206),
+(207),
+(208),
+(209),
+(210);
+
+INSERT INTO MAINTENANCE_PERSONNEL VALUES
+(301),
+(302);
+
+INSERT INTO TRAINER VALUES
+(401, 'Strength Training', 'Certified strength and conditioning trainer'),
+(402, 'Yoga', 'Certified yoga instructor'),
+(403, 'Cardio', 'Experienced cardio fitness trainer'),
+(404, 'Pilates', 'Certified Pilates instructor'),
+(405, 'Strength Training', 'Experienced personal trainer'),
+(406, 'Yoga', 'Certified group fitness instructor'),
+(407, 'Cardio', 'Certified endurance trainer'),
+(408, 'Pilates', 'Experienced Pilates trainer'),
+(409, 'Strength Training', 'Certified resistance training instructor'),
+(410, 'Yoga', 'Certified yoga instructor'),
+(411, 'Strength Training', 'Junior personal trainer'),
+(412, 'Cardio', 'Junior fitness trainer'),
+(413, 'Pilates', 'Recently hired personal trainer');
+
+INSERT INTO SENIOR_PERSONAL_TRAINERS VALUES
+(401),
+(402),
+(403),
+(404),
+(405),
+(406),
+(407),
+(408),
+(409),
+(410);
+
+INSERT INTO JUNIOR_PERSONAL_TRAINERS VALUES
+(411, 401),
+(412, 402),
+(413, NULL);
