@@ -25,3 +25,41 @@ INSERT INTO FACILITY_AREA VALUES
 (8, 'A01', 'Fitness Studio', 30),
 (9, 'A01', 'Fitness Studio', 25),
 (10, 'A01', 'Fitness Studio', 30);
+
+INSERT INTO MEMBERSHIP_TIER VALUES
+('BASIC', 'Basic Single Club', 0),
+('SIGNATURE', 'Signature Multi-Club', 3),
+('EXECUTIVE', 'Executive All-Access', 5);
+
+INSERT INTO MEMBERSHIP_COST VALUES
+('BASIC', 1, 30.00),
+('SIGNATURE', 1, 50.00),
+('EXECUTIVE', 1, 80.00),
+('BASIC', 2, 30.00),
+('SIGNATURE', 2, 50.00),
+('EXECUTIVE', 2, 80.00),
+('BASIC', 3, 35.00),
+('SIGNATURE', 3, 55.00),
+('EXECUTIVE', 3, 85.00),
+('BASIC', 4, 30.00),
+('SIGNATURE', 4, 50.00),
+('EXECUTIVE', 4, 80.00),
+('BASIC', 5, 25.00),
+('SIGNATURE', 5, 45.00),
+('EXECUTIVE', 5, 75.00),
+('BASIC', 6, 32.00),
+('SIGNATURE', 6, 52.00),
+('EXECUTIVE', 6, 82.00),
+('BASIC', 7, 32.00),
+('SIGNATURE', 7, 52.00),
+('EXECUTIVE', 7, 82.00),
+('BASIC', 8, 30.00),
+('SIGNATURE', 8, 50.00),
+('EXECUTIVE', 8, 80.00),
+('BASIC', 9, 35.00),
+('SIGNATURE', 9, 55.00),
+('EXECUTIVE', 9, 85.00),
+('BASIC', 10, 25.00),
+('SIGNATURE', 10, 45.00),
+('EXECUTIVE', 10, 75.00);
+
