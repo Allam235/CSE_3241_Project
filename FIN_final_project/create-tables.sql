@@ -355,3 +355,24 @@ CREATE TABLE PAYMENT_ALLOCATION (
     FOREIGN KEY (payment_id) REFERENCES PAYMENT(payment_id),
     FOREIGN KEY (invoice_id) REFERENCES INVOICE(invoice_id)
 ) STRICT;
+
+CREATE VIEW CLUB_VIEW as (
+    SELECT
+        c.club_id as CLUB_ID,
+        c.location_name as CLUB_NAME,
+        c.street_address as CLUB_ADDRESS,
+        case
+            when ps.club_id is not null then 'PRO-SHOP'
+            else 'NO_PRO-SHOP'
+        end as PRO_SHOP_STATUS,
+        mt.tier_name as TIER_NAME,
+        COUNT(m.member_id) as ACTIVE_MEMBERS
+    FROM CLUB as c
+    LEFT JOIN PRO_SHOP as ps ON c.club_id = ps.club_id
+    CROSS JOIN MEMBERSHIP_TIER as mt
+    LEFT JOIN MEMBER as m ON 
+        c.club_id = m.club_id 
+        and m.tier_code = mt.tier_code 
+        and m.membership_status = 'Active'
+    GROUP BY c.club_id, mt.tier_code, ps.shop_id
+)
