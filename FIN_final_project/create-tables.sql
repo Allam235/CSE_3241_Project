@@ -226,13 +226,15 @@ CREATE TABLE LOCKER_RENTAL (
 ) STRICT;
 
 --Pro Shop
-CREATE TABLE PRO_Shop (
-    club_id INTEGER NOT NULL,
+CREATE TABLE PRO_SHOP (
+    shop_id INTEGER NOT NULL,
+    club_id INTEGER NOT NULL UNIQUE,
     store_name TEXT NOT NULL,
     square_footage INTEGER NOT NULL,
-    PRIMARY KEY (club_id),
+    operating_hours TEXT NOT NULL,
+    PRIMARY KEY (shop_id),
     FOREIGN KEY (club_id) REFERENCES CLUB(club_id)
-)STRICT;
+) STRICT;
 
 CREATE TABLE ITEM (
     item_code TEXT NOT NULL,
