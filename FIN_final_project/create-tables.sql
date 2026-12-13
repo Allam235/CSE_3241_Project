@@ -1,6 +1,6 @@
 PRAGMA foreign_keys = ON;
 
---Clubs and Facilities
+--Clubs AND Facilities
 
 CREATE TABLE CLUB (
     club_id INTEGER NOT NULL,
@@ -145,7 +145,7 @@ CREATE TABLE JUNIOR_PERSONAL_TRAINERS (
         REFERENCES SENIOR_PERSONAL_TRAINERS(staff_id)
 ) STRICT;
 
---Training and Fitness Classes
+--Training AND Fitness Classes
 
 CREATE TABLE CATALOG_TRAINING (
     unique_code TEXT NOT NULL,
@@ -206,7 +206,7 @@ CREATE TABLE LOCKER (
     club_id INTEGER NOT NULL,
     locket_location TEXT NOT NULL,
     locker_number TEXT NOT NULL,
-    combination_code TEXT NOT NULL,
+    locker_location TEXT NOT NULL,
     PRIMARY KEY (club_id, locker_number),
     FOREIGN KEY (club_id) REFERENCES CLUB(club_id)
 ) STRICT;
@@ -356,23 +356,69 @@ CREATE TABLE PAYMENT_ALLOCATION (
     FOREIGN KEY (invoice_id) REFERENCES INVOICE(invoice_id)
 ) STRICT;
 
-CREATE VIEW CLUB_VIEW as (
+CREATE VIEW CLUB_VIEW AS (
     SELECT
-        c.club_id as CLUB_ID,
-        c.location_name as CLUB_NAME,
-        c.street_address as CLUB_ADDRESS,
-        case
-            when ps.club_id is not null then 'PRO-SHOP'
-            else 'NO_PRO-SHOP'
-        end as PRO_SHOP_STATUS,
-        mt.tier_name as TIER_NAME,
-        COUNT(m.member_id) as ACTIVE_MEMBERS
-    FROM CLUB as c
-    LEFT JOIN PRO_SHOP as ps ON c.club_id = ps.club_id
-    CROSS JOIN MEMBERSHIP_TIER as mt
-    LEFT JOIN MEMBER as m ON 
+        c.club_id AS CLUB_ID,
+        c.location_name AS CLUB_NAME,
+        c.street_address AS CLUB_ADDRESS,
+        CASE
+            WHEN ps.club_id is not null then 'PRO-SHOP'
+            ELSE 'NO_PRO-SHOP'
+        end AS PRO_SHOP_STATUS,
+        mt.tier_name AS TIER_NAME,
+        COUNT(m.member_id) AS ACTIVE_MEMBERS
+    FROM CLUB AS c
+    LEFT JOIN PRO_SHOP AS ps ON c.club_id = ps.club_id
+    CROSS JOIN MEMBERSHIP_TIER AS mt
+    LEFT JOIN MEMBER AS m ON 
         c.club_id = m.club_id 
-        and m.tier_code = mt.tier_code 
-        and m.membership_status = 'Active'
+        AND m.tier_code = mt.tier_code 
+        AND m.membership_status = 'Active'
     GROUP BY c.club_id, mt.tier_code, ps.shop_id
-)
+);
+
+CREATE VIEW LOCKER_VIEW AS (
+    WITH RENTED_LCOKERS AS (
+        SELECT
+            club_id AS CLUB_ID,
+            locker_number AS LOCKER_NUMBER,
+            'RENTED' AS LOCKER_STATUS
+        FROM LOCKER_RENTAL
+        WHERE (end_date is null or date(end_date) >= CURRENT_DATE)
+        AND (start_date is null or date(start_date) <= CURRENT_DATE)
+    )
+    SELECT
+        l.locker_number AS LOCKER_NUMBER,
+        c.club_id AS CLUB_ID,
+        c.location_name AS CLUB_NAME,
+        CASE
+            WHEN rr.locker_status is not null then rr.locker_status
+            ELSE 'AVAILABLE'
+        end AS LOCKER_STATUS
+    FROM LOCKER AS l
+    LEFT JOIN RENTED_LCOKERS AS rr on l.club_id = rr.CLUB_ID AND l.locker_number = rr.LOCKER_NUMBER
+    LEFT JOIN CLUB AS c on l.club_id = c.club_id
+);
+
+CREATE VIEW SCHEDULE_VIEW AS (
+    WITH REGISTERED_MEMBERS AS (
+        SELECT
+            class_session_id AS CLASS_SESSION_ID,
+            COUNT(member_id) AS NUMBER_OF_REGISTERED_MEMBERS
+        FROM TRAINING_REGISTRATION
+        WHERE status = 'Registered'
+        GROUP BY class_session_id
+    )
+    SELECT
+        ct.title AS CLASS_TITLE,
+        gt.class_session_id AS CLASS_SESSION_ID,
+        gt.session_date AS SESSION_DATE,
+        c.club_id AS CLUB_ID,
+        c.location_name AS CLUB_NAME,
+        rm.NUMBER_OF_REGISTERED_MEMBERS AS NUMBER_OF_REGISTERED_MEMBERS
+    FROM GROUP_TRAINING AS gt
+    LEFT JOIN CATALOG_TRAINING AS ct on gt.unique_code = ct.unique_code
+    LEFT JOIN CLUB AS c on gt.club_id = c.club_id
+    LEFT JOIN REGISTERED_MEMBERS AS rm on gt.class_session_id = rm.CLASS_SESSION_ID
+    ORDER BY gt.session_date, gt.start_time, gt.class_session_id
+);
