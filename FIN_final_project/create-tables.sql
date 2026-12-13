@@ -356,7 +356,7 @@ CREATE TABLE PAYMENT_ALLOCATION (
     FOREIGN KEY (invoice_id) REFERENCES INVOICE(invoice_id)
 ) STRICT;
 
-CREATE VIEW CLUB_VIEW AS (
+CREATE VIEW CLUB_VIEW AS
     SELECT
         c.club_id AS CLUB_ID,
         c.location_name AS CLUB_NAME,
@@ -375,9 +375,9 @@ CREATE VIEW CLUB_VIEW AS (
         AND m.tier_code = mt.tier_code 
         AND m.membership_status = 'Active'
     GROUP BY c.club_id, mt.tier_code, ps.shop_id
-);
+;
 
-CREATE VIEW LOCKER_VIEW AS (
+CREATE VIEW LOCKER_VIEW AS
     WITH RENTED_LCOKERS AS (
         SELECT
             club_id AS CLUB_ID,
@@ -398,9 +398,9 @@ CREATE VIEW LOCKER_VIEW AS (
     FROM LOCKER AS l
     LEFT JOIN RENTED_LCOKERS AS rr on l.club_id = rr.CLUB_ID AND l.locker_number = rr.LOCKER_NUMBER
     LEFT JOIN CLUB AS c on l.club_id = c.club_id
-);
+;
 
-CREATE VIEW SCHEDULE_VIEW AS (
+CREATE VIEW SCHEDULE_VIEW AS
     WITH REGISTERED_MEMBERS AS (
         SELECT
             class_session_id AS CLASS_SESSION_ID,
@@ -421,4 +421,4 @@ CREATE VIEW SCHEDULE_VIEW AS (
     LEFT JOIN CLUB AS c on gt.club_id = c.club_id
     LEFT JOIN REGISTERED_MEMBERS AS rm on gt.class_session_id = rm.CLASS_SESSION_ID
     ORDER BY gt.session_date, gt.start_time, gt.class_session_id
-);
+;
