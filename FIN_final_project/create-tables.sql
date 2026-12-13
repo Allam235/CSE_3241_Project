@@ -1,7 +1,5 @@
 PRAGMA foreign_keys = ON;
 
---Clubs AND Facilities
-
 CREATE TABLE CLUB (
     club_id INTEGER NOT NULL,
     location_name TEXT NOT NULL,
@@ -20,8 +18,6 @@ CREATE TABLE FACILITY_AREA (
     PRIMARY KEY (club_id, area_code),
     FOREIGN KEY (club_id) REFERENCES CLUB(club_id)
 ) STRICT;
-
---Membership
 
 CREATE TABLE MEMBERSHIP_TIER (
     tier_code TEXT NOT NULL,
@@ -73,8 +69,6 @@ CREATE TABLE CHECK_IN (
     FOREIGN KEY (club_id) REFERENCES CLUB(club_id)
 ) STRICT;
 
---Staff
-
 CREATE TABLE STAFF (
     staff_id INTEGER NOT NULL,
     employee_name TEXT NOT NULL,
@@ -97,8 +91,6 @@ CREATE TABLE STAFF_SHIFT (
     FOREIGN KEY (staff_id) REFERENCES STAFF(staff_id),
     FOREIGN KEY (club_id) REFERENCES CLUB(club_id)
 ) STRICT;
-
---Staff Subclasses
 
 CREATE TABLE FRONT_DESK (
     staff_id INTEGER NOT NULL,
@@ -128,8 +120,6 @@ CREATE TABLE TRAINER (
     FOREIGN KEY (staff_id) REFERENCES STAFF(staff_id)
 ) STRICT;
 
---Trainer Subclasses
-
 CREATE TABLE SENIOR_PERSONAL_TRAINERS (
     staff_id INTEGER NOT NULL,
     PRIMARY KEY (staff_id),
@@ -144,8 +134,6 @@ CREATE TABLE JUNIOR_PERSONAL_TRAINERS (
     FOREIGN KEY (mentor_id)
         REFERENCES SENIOR_PERSONAL_TRAINERS(staff_id)
 ) STRICT;
-
---Training AND Fitness Classes
 
 CREATE TABLE CATALOG_TRAINING (
     unique_code TEXT NOT NULL,
@@ -199,8 +187,6 @@ CREATE TABLE PERSONAL_TRAINING (
     FOREIGN KEY (member_id) REFERENCES MEMBER(member_id),
     FOREIGN KEY (staff_id) REFERENCES TRAINER(staff_id)
 ) STRICT;
-
---Lockers
 
 CREATE TABLE LOCKER (
     club_id INTEGER NOT NULL,
@@ -277,8 +263,6 @@ CREATE TABLE PURCHASE_ITEM (
     FOREIGN KEY (item_code) REFERENCES ITEM(item_code)
 ) STRICT;
 
--- Saved Payment Methods
-
 CREATE TABLE CREDIT_CARD (
     card_id INTEGER NOT NULL,
     member_id INTEGER NOT NULL,
@@ -306,8 +290,6 @@ CREATE TABLE ACH_ACCOUNT (
     CHECK (is_auto_pay IN (0, 1))
 ) STRICT;
 
--- Invoices
-
 CREATE TABLE INVOICE (
     invoice_id INTEGER NOT NULL,
     member_id INTEGER NOT NULL,
@@ -327,8 +309,6 @@ CREATE TABLE INVOICE_LINE_ITEM (
     PRIMARY KEY (invoice_id, line_item_id),
     FOREIGN KEY (invoice_id) REFERENCES INVOICE(invoice_id)
 ) STRICT;
-
--- Payments
 
 CREATE TABLE PAYMENT (
     payment_id INTEGER NOT NULL,
