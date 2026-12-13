@@ -26,7 +26,7 @@ CREATE TABLE FACILITY_AREA (
 CREATE TABLE MEMBERSHIP_TIER (
     tier_code TEXT NOT NULL,
     tier_name TEXT NOT NULL,
-    tire_monthly_pass REAL NOT NULL,
+    tier_monthly_pass INTEGER NOT NULL,
     PRIMARY KEY (tier_code)
 ) STRICT;
 
@@ -108,7 +108,7 @@ CREATE TABLE FRONT_DESK (
 
 CREATE TABLE GENERAL_MANAGER (
     staff_id INTEGER NOT NULL,
-    managed_club_id INTEGER NOT NULL,
+    managed_club_id INTEGER NOT NULL UNIQUE,
     PRIMARY KEY (staff_id),
     FOREIGN KEY (staff_id) REFERENCES STAFF(staff_id),
     FOREIGN KEY (managed_club_id) REFERENCES CLUB(club_id)
@@ -204,9 +204,9 @@ CREATE TABLE PERSONAL_TRAINING (
 
 CREATE TABLE LOCKER (
     club_id INTEGER NOT NULL,
-    locket_location TEXT NOT NULL,
-    locker_number TEXT NOT NULL,
     locker_location TEXT NOT NULL,
+    locker_number TEXT NOT NULL,
+    locker_code TEXT NOT NULL,
     PRIMARY KEY (club_id, locker_number),
     FOREIGN KEY (club_id) REFERENCES CLUB(club_id)
 ) STRICT;
@@ -261,7 +261,7 @@ CREATE TABLE SHOP_TRANSACTION (
     purchase_timestamp TEXT NOT NULL,
     payment_choice TEXT NOT NULL,
     PRIMARY KEY (purchase_id),
-    FOREIGN KEY (club_id) REFERENCES CLUB(club_id),
+    FOREIGN KEY (club_id) REFERENCES PRO_SHOP(club_id),
     FOREIGN KEY (member_id) REFERENCES MEMBER(member_id),
     FOREIGN KEY (staff_id) REFERENCES STAFF(staff_id)
 ) STRICT;
@@ -363,7 +363,7 @@ CREATE VIEW CLUB_VIEW AS
         c.street_address AS CLUB_ADDRESS,
         CASE
             WHEN ps.club_id is not null then 'PRO-SHOP'
-            ELSE 'NO_PRO-SHOP'
+            ELSE 'NO_PRO_SHOP'
         end AS PRO_SHOP_STATUS,
         mt.tier_name AS TIER_NAME,
         COUNT(m.member_id) AS ACTIVE_MEMBERS
@@ -404,9 +404,9 @@ CREATE VIEW SCHEDULE_VIEW AS
     WITH REGISTERED_MEMBERS AS (
         SELECT
             class_session_id AS CLASS_SESSION_ID,
-            COUNT(member_id) AS NUMBER_OF_REGISTERED_MEMBERS
+            COUNT(member_id) AS NUMBER_OF_MEMBERS
         FROM TRAINING_REGISTRATION
-        WHERE status = 'Registered'
+        WHERE status <> 'Canceled'
         GROUP BY class_session_id
     )
     SELECT
@@ -415,7 +415,7 @@ CREATE VIEW SCHEDULE_VIEW AS
         gt.session_date AS SESSION_DATE,
         c.club_id AS CLUB_ID,
         c.location_name AS CLUB_NAME,
-        rm.NUMBER_OF_REGISTERED_MEMBERS AS NUMBER_OF_REGISTERED_MEMBERS
+        rm.NUMBER_OF_REGISTERED_MEMBERS AS NUMBER_OF_MEMBERS
     FROM GROUP_TRAINING AS gt
     LEFT JOIN CATALOG_TRAINING AS ct on gt.unique_code = ct.unique_code
     LEFT JOIN CLUB AS c on gt.club_id = c.club_id
