@@ -1,3 +1,5 @@
+.read create-tables.sql
+
 PRAGMA foreign_keys = ON;
 
 INSERT INTO CLUB VALUES
