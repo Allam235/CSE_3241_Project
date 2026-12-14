@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="35wLS_p2D5L0wpGxzMJ4">
-    <mxGraphModel dx="5865" dy="7087" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1992" dy="2105" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -819,7 +819,7 @@
             <mxPoint x="1085" y="-696" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="OHhSZRsaRAnlNeQ3pbZX-24" connectable="0" parent="OHhSZRsaRAnlNeQ3pbZX-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="(1,N)" vertex="1">
+        <mxCell id="OHhSZRsaRAnlNeQ3pbZX-24" connectable="0" parent="OHhSZRsaRAnlNeQ3pbZX-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="(0&lt;span style=&quot;background-color: light-dark(#ffffff, var(--ge-dark-color, #121212)); color: light-dark(#000000, var(--ge-light-color, #ffffff));&quot;&gt;,N)&lt;/span&gt;" vertex="1">
           <mxGeometry relative="1" x="-0.1451" y="-3" as="geometry">
             <mxPoint y="-1" as="offset" />
           </mxGeometry>
@@ -833,7 +833,7 @@
             <mxPoint x="1004.9999999999995" y="-945" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="OHhSZRsaRAnlNeQ3pbZX-30" connectable="0" parent="OHhSZRsaRAnlNeQ3pbZX-28" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="(1,N)" vertex="1">
+        <mxCell id="OHhSZRsaRAnlNeQ3pbZX-30" connectable="0" parent="OHhSZRsaRAnlNeQ3pbZX-28" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="(0,N)" vertex="1">
           <mxGeometry relative="1" x="-0.0797" y="4" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
