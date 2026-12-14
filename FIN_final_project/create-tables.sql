@@ -395,7 +395,7 @@ CREATE VIEW SCHEDULE_VIEW AS
         gt.session_date AS SESSION_DATE,
         c.club_id AS CLUB_ID,
         c.location_name AS CLUB_NAME,
-        rm.NUMBER_OF_REGISTERED_MEMBERS AS NUMBER_OF_MEMBERS
+        COALESCE(rm.NUMBER_OF_MEMBERS, 0) AS NUMBER_OF_MEMBERS
     FROM GROUP_TRAINING AS gt
     LEFT JOIN CATALOG_TRAINING AS ct on gt.unique_code = ct.unique_code
     LEFT JOIN CLUB AS c on gt.club_id = c.club_id
