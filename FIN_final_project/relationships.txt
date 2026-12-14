@@ -36,6 +36,6 @@
 [PAYMENT](0,1) <processed_by> [STAFF](0,N)
 [PAYMENT](0,1) <uses_card> [CREDIT_CARD](0,N)
 [PAYMENT](0,1) <uses_account> [ACH_ACCOUNT](0,N)
-[PAYMENT](1,N) <<allocates>> [[PAYMENT_ALLOCATION]](1,1)
-[INVOICE](1,N) <<settled_by>> [[PAYMENT_ALLOCATION]](1,1)
+[PAYMENT](0,N) <<allocates>> [[PAYMENT_ALLOCATION]](1,1)
+[INVOICE](0,N) <<settled_by>> [[PAYMENT_ALLOCATION]](1,1)
 [INVOICE](1,N) <<contains>> [[INVOICE_LINE_ITEM]](1,1)
