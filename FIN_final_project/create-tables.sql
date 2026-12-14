@@ -211,7 +211,6 @@ CREATE TABLE LOCKER_RENTAL (
         REFERENCES LOCKER(club_id, locker_number)
 ) STRICT;
 
---Pro Shop
 CREATE TABLE PRO_SHOP (
     shop_id INTEGER NOT NULL,
     club_id INTEGER NOT NULL UNIQUE,
